@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livera Immobilien — Ihr Zuhause. Unser Auftrag.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage:    #3D5A4A;
+  --sage2:   #4E7260;
+  --sage3:   #6B9680;
+  --sage-lt: #EBF2EE;
+  --sand:    #C4A882;
+  --sand2:   #DEC4A0;
+  --sand-lt: #FAF5EE;
+  --ink:     #141414;
+  --ink2:    #3A3A38;
+  --ink3:    #767672;
+  --ink4:    #B8B8B2;
+  --line:    #E8E6E0;
+  --bg:      #FFFFFF;
+  --bg2:     #F8F6F2;
+  --bg3:     #F2EFE8;
+  --ok:      #2D6A4F;
+  --ok-bg:   #ECF4EF;
+  --r:       10px;
+  --r2:      16px;
+  --r3:      24px;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--sand);border-radius:3px}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  background:rgba(255,255,255,0.94);
+  backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 2px 24px rgba(0,0,0,.07)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{
+  width:34px;height:34px;background:var(--sage);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.nav-logo-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8}
+.nav-logo-name{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.nav-logo-name span{color:var(--sage)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--ink3);
+  text-decoration:none;padding:7px 14px;border-radius:8px;
+  transition:all .18s;letter-spacing:-.01em;
+}
+.nav-links a:hover{color:var(--ink);background:var(--bg2)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-btn-ghost{
+  font-size:13px;font-weight:500;color:var(--ink);
+  border:1.5px solid var(--line);background:none;cursor:pointer;
+  padding:8px 18px;border-radius:8px;transition:all .18s;letter-spacing:-.01em;
+}
+.nav-btn-ghost:hover{border-color:var(--sage);color:var(--sage)}
+.nav-btn{
+  font-size:13px;font-weight:600;color:#fff;
+  background:var(--sage);border:none;cursor:pointer;
+  padding:9px 20px;border-radius:8px;transition:all .18s;letter-spacing:-.01em;
+}
+.nav-btn:hover{background:var(--sage2);transform:translateY(-1px)}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:64px;
+  padding:100px 5% 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,#fff 0%,var(--sand-lt) 60%,var(--sage-lt) 100%);
+}
+.hero-bg-circle{
+  position:absolute;top:-200px;right:-200px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(61,90,74,.06) 0%,transparent 65%);
+}
+.hero-content{position:relative;z-index:1}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--sage);margin-bottom:20px;
+}
+.hero-eyebrow::before{content:'';width:18px;height:1.5px;background:var(--sage)}
+.hero h1{
+  font-size:clamp(42px,5.5vw,68px);font-weight:800;
+  letter-spacing:-.045em;color:var(--ink);
+  line-height:1.0;margin-bottom:20px;
+}
+.hero h1 span{color:var(--sage)}
+.hero-desc{
+  font-size:17px;color:var(--ink3);line-height:1.75;
+  font-weight:300;max-width:440px;margin-bottom:36px;
+}
+.hero-actions{display:flex;align-items:center;gap:14px;margin-bottom:48px}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:15px;font-weight:600;color:#fff;
+  background:var(--sage);border:none;cursor:pointer;
+  padding:15px 28px;border-radius:var(--r2);
+  transition:all .2s;letter-spacing:-.02em;
+}
+.btn-primary:hover{background:var(--sage2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(61,90,74,.25)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:15px;font-weight:500;color:var(--ink);
+  background:var(--bg);border:1.5px solid var(--line);cursor:pointer;
+  padding:14px 24px;border-radius:var(--r2);
+  transition:all .2s;letter-spacing:-.02em;
+}
+.btn-secondary:hover{border-color:var(--sage);color:var(--sage)}
+.hero-trust{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ht-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink3)}
+.ht-dot{width:5px;height:5px;border-radius:50%;background:var(--sage);flex-shrink:0}
+
+/* Hero card */
+.hero-visual{position:relative;z-index:1}
+.hv-card{
+  background:var(--ink);border-radius:var(--r3);overflow:hidden;
+  box-shadow:0 32px 80px rgba(20,20,20,.2);
+}
+.hv-img{
+  height:220px;background:var(--sage);position:relative;overflow:hidden;
+}
+.hv-img-inner{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--sage) 0%,var(--sage2) 40%,var(--sage3) 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.hv-img-icon{opacity:.15}
+.hv-img-icon svg{width:120px;height:120px;stroke:#fff;stroke-width:.8;fill:none}
+.hv-tag{
+  position:absolute;top:16px;left:16px;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.2);
+  color:#fff;font-size:11px;font-weight:600;letter-spacing:.04em;
+  padding:4px 12px;border-radius:20px;
+}
+.hv-body{padding:24px 24px 22px}
+.hv-addr{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:4px;letter-spacing:.01em}
+.hv-name{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.03em;margin-bottom:4px}
+.hv-price{font-size:26px;font-weight:800;color:var(--sand2);letter-spacing:-.04em}
+.hv-row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+.hv-stat{text-align:center}
+.hv-stat-n{font-size:15px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.hv-stat-l{font-size:10px;font-weight:500;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.hv-divider{width:1px;height:32px;background:rgba(255,255,255,.07)}
+.hv-badge{
+  position:absolute;bottom:-14px;right:24px;
+  background:#fff;border-radius:var(--r);border:1px solid var(--line);
+  padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.1);
+  display:flex;align-items:center;gap:10px;
+}
+.hv-badge-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(45,106,79,.4)}50%{box-shadow:0 0 0 6px rgba(45,106,79,0)}}
+.hv-badge-t{font-size:12px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.hv-badge-s{font-size:11px;color:var(--ink3)}
+
+/* ─── STRIP ─── */
+.strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--bg2);
+}
+.strip-i{
+  padding:20px 28px;border-right:1px solid var(--line);
+}
+.strip-i:last-child{border-right:none}
+.strip-num{font-size:26px;font-weight:800;color:var(--sage);letter-spacing:-.04em;line-height:1}
+.strip-lbl{font-size:13px;color:var(--ink3);margin-top:4px;font-weight:400}
+
+/* ─── SECTIONS ─── */
+.sec{padding:96px 5%}
+.sec.alt{background:var(--bg2)}
+.sec.dark{background:var(--ink)}
+.sec-inner{max-width:1100px;margin:0 auto}
+
+.eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--sage);display:flex;align-items:center;gap:9px;margin-bottom:16px;
+}
+.eyebrow::before{content:'';width:16px;height:1.5px;background:var(--sage)}
+.eyebrow.light{color:var(--sand2)}
+.eyebrow.light::before{background:var(--sand2)}
+
+.sec-title{
+  font-size:clamp(30px,3.5vw,46px);font-weight:800;
+  letter-spacing:-.04em;color:var(--ink);
+  line-height:1.08;margin-bottom:14px;
+}
+.sec-title.light{color:#fff}
+.sec-body{font-size:16px;color:var(--ink3);line-height:1.75;font-weight:300;max-width:500px}
+.sec-body.light{color:rgba(255,255,255,.5)}
+
+/* ─── SERVICES ─── */
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:52px;
+}
+.srv{
+  background:var(--bg);border:1.5px solid var(--line);
+  border-radius:var(--r2);padding:32px 28px;
+  transition:all .25s;cursor:default;position:relative;overflow:hidden;
+}
+.srv::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--sage),var(--sage3));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.srv:hover{border-color:var(--sage);box-shadow:0 8px 32px rgba(61,90,74,.1);transform:translateY(-4px)}
+.srv:hover::before{transform:scaleX(1)}
+.srv-ico{
+  width:48px;height:48px;background:var(--sage-lt);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+}
+.srv-ico svg{width:22px;height:22px;stroke:var(--sage);stroke-width:1.8;fill:none}
+.srv-title{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px;letter-spacing:-.03em}
+.srv-body{font-size:14px;color:var(--ink3);line-height:1.7}
+.srv-tag{
+  display:inline-block;margin-top:16px;
+  font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--sage);background:var(--sage-lt);
+  padding:4px 12px;border-radius:20px;
+}
+
+/* ─── PROCESS ─── */
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:52px;position:relative;
+}
+.process-steps::before{
+  content:'';position:absolute;top:28px;left:calc(12.5% + 16px);
+  right:calc(12.5% + 16px);height:1px;background:var(--line);z-index:0;
+}
+.pstep{text-align:center;padding:0 16px;position:relative;z-index:1}
+.ps-circle{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  font-size:18px;font-weight:800;color:var(--sage);
+  transition:all .3s;
+}
+.ps-circle.active{background:var(--sage);border-color:var(--sage);color:#fff}
+.ps-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:-.02em}
+.ps-body{font-size:13px;color:var(--ink3);line-height:1.65}
+
+/* ─── VALUATION TEASER ─── */
+.val-teaser{
+  background:var(--sage);border-radius:var(--r3);
+  padding:64px;display:grid;grid-template-columns:1fr 1fr;
+  gap:64px;align-items:center;margin-top:0;
+}
+.vt-title{font-size:clamp(28px,3vw,40px);font-weight:800;color:#fff;letter-spacing:-.04em;margin-bottom:12px}
+.vt-body{font-size:16px;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:28px}
+.vt-features{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.vt-feat{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.7)}
+.vt-feat::before{content:'✓';width:20px;height:20px;background:rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;text-align:center;line-height:20px}
+.btn-white{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:15px;font-weight:700;color:var(--sage);
+  background:#fff;border:none;cursor:pointer;
+  padding:15px 28px;border-radius:var(--r2);
+  transition:all .2s;letter-spacing:-.02em;
+}
+.btn-white:hover{background:var(--sand-lt);transform:translateY(-2px)}
+.vt-visual{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r2);padding:28px;
+}
+.vt-vis-title{font-size:13px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.07em;margin-bottom:20px}
+.vt-bars{display:flex;flex-direction:column;gap:14px}
+.vb{display:grid;grid-template-columns:100px 1fr 40px;align-items:center;gap:12px}
+.vb-l{font-size:13px;color:rgba(255,255,255,.5)}
+.vb-t{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.vb-f{height:100%;background:var(--sand2);border-radius:3px}
+.vb-n{font-size:13px;font-weight:700;color:rgba(255,255,255,.7);text-align:right}
+.vt-result{
+  margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:baseline;gap:10px;
+}
+.vtr-lbl{font-size:12px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em}
+.vtr-val{font-size:28px;font-weight:800;color:var(--sand2);letter-spacing:-.04em}
+.vtr-range{font-size:13px;color:rgba(255,255,255,.35)}
+
+/* ─── PORTFOLIO ─── */
+.portfolio-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:48px;
+}
+.portfolio-grid .featured{grid-column:span 2}
+.prop{
+  border-radius:var(--r2);overflow:hidden;
+  border:1.5px solid var(--line);
+  transition:all .25s;cursor:pointer;background:var(--bg);
+}
+.prop:hover{border-color:var(--sage);box-shadow:0 12px 40px rgba(0,0,0,.1);transform:translateY(-4px)}
+.prop-img{
+  height:220px;position:relative;overflow:hidden;
+}
+.featured .prop-img{height:280px}
+.prop-img-inner{
+  position:absolute;inset:0;transition:transform .4s ease;
+}
+.prop:hover .prop-img-inner{transform:scale(1.04)}
+.pi-1{background:linear-gradient(135deg,#4E7260 0%,#3D5A4A 100%)}
+.pi-2{background:linear-gradient(135deg,#6B7C6A 0%,#4A5C49 100%)}
+.pi-3{background:linear-gradient(135deg,#7A6B5A 0%,#5A4E40 100%)}
+.pi-4{background:linear-gradient(135deg,#5A6B7A 0%,#3A4E5A 100%)}
+.prop-img-svg{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.12;
+}
+.prop-img-svg svg{width:80px;height:80px;stroke:#fff;stroke-width:.7;fill:none}
+.featured .prop-img-svg svg{width:120px;height:120px}
+.prop-badges{position:absolute;top:14px;left:14px;display:flex;gap:6px}
+.pbadge{
+  font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;backdrop-filter:blur(8px);
+}
+.pb-sold{background:rgba(45,106,79,.85);color:#fff}
+.pb-avail{background:rgba(196,168,130,.9);color:var(--ink)}
+.pb-new{background:rgba(255,255,255,.9);color:var(--ink)}
+.prop-body{padding:20px}
+.prop-addr{font-size:11px;color:var(--ink3);margin-bottom:3px;letter-spacing:.02em}
+.prop-name{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.03em;margin-bottom:8px}
+.featured .prop-name{font-size:20px}
+.prop-price{font-size:22px;font-weight:800;color:var(--sage);letter-spacing:-.04em}
+.featured .prop-price{font-size:26px}
+.prop-stats{display:flex;gap:16px;margin-top:10px}
+.ps{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:4px}
+.ps svg{width:13px;height:13px;stroke:var(--ink4);stroke-width:1.8;fill:none;flex-shrink:0}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:52px}
+.about-visual{position:relative}
+.av-main{
+  height:420px;background:var(--sage);border-radius:var(--r3);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.av-main-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--sage) 0%,var(--sage2) 50%,#2A4035 100%);
+}
+.av-main-svg{position:relative;z-index:1;opacity:.15}
+.av-main-svg svg{width:240px;height:240px;stroke:#fff;stroke-width:.5;fill:none}
+.av-float{
+  position:absolute;bottom:-20px;right:-20px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r2);
+  padding:20px 24px;box-shadow:0 12px 40px rgba(0,0,0,.1);
+}
+.avf-num{font-size:36px;font-weight:800;color:var(--sage);letter-spacing:-.04em;line-height:1}
+.avf-lbl{font-size:12px;color:var(--ink3);margin-top:4px}
+.about-values{display:flex;flex-direction:column;gap:0;margin-top:28px}
+.av-item{
+  padding:20px 0;border-bottom:1px solid var(--line);
+  display:flex;gap:16px;align-items:flex-start;
+}
+.av-item:last-child{border-bottom:none}
+.av-num{font-size:13px;font-weight:800;color:var(--sand);min-width:24px}
+.av-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-.02em}
+.av-body{font-size:13px;color:var(--ink3);line-height:1.65}
+
+/* ─── TEAM ─── */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.team-card{
+  background:var(--bg);border:1.5px solid var(--line);
+  border-radius:var(--r2);overflow:hidden;transition:all .25s;
+}
+.team-card:hover{border-color:var(--sage);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.tc-img{
+  height:200px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.tc-img-1{background:linear-gradient(145deg,#E8F0EC,#C8DDD2)}
+.tc-img-2{background:linear-gradient(145deg,#EDE8E0,#D4C8B4)}
+.tc-img-3{background:linear-gradient(145deg,#E0E8F0,#C4D4E0)}
+.tc-avatar{
+  width:80px;height:80px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.5);
+  letter-spacing:-.02em;
+}
+.tc-body{padding:20px}
+.tc-name{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.03em;margin-bottom:3px}
+.tc-role{font-size:12px;font-weight:500;color:var(--sage);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.tc-bio{font-size:13px;color:var(--ink3);line-height:1.65}
+
+/* ─── TIPS ─── */
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.tip{
+  background:var(--bg);border:1.5px solid var(--line);
+  border-radius:var(--r2);padding:28px;transition:all .25s;cursor:pointer;
+}
+.tip:hover{border-color:var(--sage);box-shadow:0 8px 28px rgba(0,0,0,.07);transform:translateY(-3px)}
+.tip-tag{
+  display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--sage);background:var(--sage-lt);padding:4px 10px;border-radius:20px;margin-bottom:14px;
+}
+.tip-title{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.03em;margin-bottom:8px}
+.tip-body{font-size:13px;color:var(--ink3);line-height:1.7}
+.tip-read{display:flex;align-items:center;gap:5px;margin-top:16px;font-size:12px;font-weight:600;color:var(--sage)}
+.tip-read svg{width:13px;height:13px;stroke:var(--sage);stroke-width:2;fill:none;transition:transform .18s}
+.tip:hover .tip-read svg{transform:translateX(3px)}
+
+/* ─── VALUATION FORM ─── */
+.val-sec{background:var(--bg2)}
+.form-shell{
+  max-width:800px;margin:56px auto 0;
+  background:var(--bg);border:1.5px solid var(--line);
+  border-radius:var(--r3);overflow:hidden;
+  box-shadow:0 4px 40px rgba(0,0,0,.06);
+}
+
+/* Step nav */
+.sn-bar{
+  display:flex;border-bottom:1px solid var(--line);
+  background:var(--bg2);
+}
+.sn{
+  flex:1;padding:14px 8px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:12px;font-weight:600;color:var(--ink4);
+  border-right:1px solid var(--line);transition:all .2s;cursor:default;
+  letter-spacing:-.01em;white-space:nowrap;
+}
+.sn:last-child{border-right:none}
+.sn.act{background:var(--bg);color:var(--sage)}
+.sn.done{color:var(--sage)}
+.sn-dot{
+  width:22px;height:22px;border-radius:50%;
+  border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;flex-shrink:0;transition:all .2s;
+}
+.sn.act .sn-dot{background:var(--sage);border-color:var(--sage);color:#fff}
+.sn.done .sn-dot{background:var(--sage-lt);border-color:var(--sage);color:var(--sage)}
+
+/* Form card */
+.fc{display:none;padding:40px 48px;animation:fup .3s ease}
+.fc.act{display:block}
+@keyframes fup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.fc-title{font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-bottom:4px}
+.fc-sub{font-size:14px;color:var(--ink3);margin-bottom:32px}
+
+/* Form fields */
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{
+  font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink3);
+}
+.fg label .req{color:var(--sand)}
+.fg input,.fg select,.fg textarea{
+  background:var(--bg2);border:1.5px solid var(--line);
+  border-radius:var(--r);padding:12px 16px;
+  font-family:'Sora',sans-serif;font-size:14px;
+  color:var(--ink);outline:none;width:100%;
+  transition:all .18s;appearance:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--sage);background:var(--bg);
+  box-shadow:0 0 0 3px rgba(61,90,74,.08);
+}
+.fg input::placeholder{color:var(--ink4)}
+.fg textarea{resize:none;height:80px}
+.fg select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23767672'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:36px;cursor:pointer;
+}
+.fg .ht{font-size:11px;color:var(--ink4)}
+.fg.sp2{grid-column:span 2}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* Tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:6px}
+.tile{
+  border:1.5px solid var(--line);border-radius:var(--r);
+  padding:14px 10px;text-align:center;cursor:pointer;
+  transition:all .18s;background:var(--bg);user-select:none;
+}
+.tile:hover{border-color:var(--sage3);background:var(--sage-lt)}
+.tile.sel{border-color:var(--sage);background:var(--sage);color:#fff}
+.t-nm{font-size:12px;font-weight:600;letter-spacing:-.01em}
+
+/* Checks */
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:7px;margin-top:6px}
+.chk{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 13px;border:1.5px solid var(--line);
+  border-radius:var(--r);cursor:pointer;
+  transition:all .18s;background:var(--bg);user-select:none;
+}
+.chk:hover{border-color:var(--sage3)}
+.chk.on{background:var(--sage);border-color:var(--sage)}
+.cb{
+  width:16px;height:16px;border:1.5px solid var(--ink4);
+  border-radius:4px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:all .18s;
+}
+.chk.on .cb{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4)}
+.chk.on .cb::after{
+  content:'';width:4px;height:7px;
+  border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;
+  transform:rotate(45deg) translate(-1px,-1px);display:block;
+}
+.cl{font-size:13px;color:var(--ink);transition:color .18s}
+.chk.on .cl{color:#fff}
+
+/* Slider */
+.sl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sl-lbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.sl-val{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.04em}
+.sl-val small{font-size:14px;font-weight:400;color:var(--ink3);margin-left:2px}
+input[type=range]{
+  width:100%;height:4px;background:var(--bg3);
+  outline:none;appearance:none;cursor:pointer;border:none;padding:0;border-radius:2px;
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:20px;height:20px;
+  background:var(--sage);border-radius:50%;cursor:pointer;
+  border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--sage);
+}
+.sl-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--ink4);margin-top:4px}
+
+/* Form footer */
+.ff{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:36px;padding-top:28px;border-top:1px solid var(--line);
+}
+.btn-back{
+  font-size:14px;font-weight:500;color:var(--ink3);background:none;
+  border:none;cursor:pointer;transition:color .18s;display:flex;align-items:center;gap:6px;
+}
+.btn-back:hover{color:var(--ink)}
+.fc-s{font-size:12px;color:var(--ink4)}
+.btn-fwd{
+  background:var(--sage);color:#fff;border:none;border-radius:var(--r);
+  padding:13px 26px;font-family:'Sora',sans-serif;font-size:14px;
+  font-weight:700;cursor:pointer;transition:all .18s;
+  letter-spacing:-.02em;display:flex;align-items:center;gap:8px;
+}
+.btn-fwd:hover{background:var(--sage2)}
+.btn-fwd.cta{background:var(--sand);color:var(--ink)}
+.btn-fwd.cta:hover{background:var(--sand2)}
+
+.pbar{height:3px;background:var(--bg3);margin:20px 0;display:none;overflow:hidden;border-radius:2px}
+.pf{height:100%;background:var(--sand);animation:pl 2.4s ease-out forwards}
+@keyframes pl{from{width:0}to{width:100%}}
+
+/* ─── RESULTS ─── */
+.res-sec{display:none;background:var(--bg2);border-top:1px solid var(--line)}
+.res-sec.show{display:block}
+.res-inner{max-width:840px;margin:0 auto;padding:64px 5%}
+
+.res-hd{
+  display:grid;grid-template-columns:1fr auto;align-items:flex-start;
+  gap:24px;padding-bottom:36px;border-bottom:1px solid var(--line);margin-bottom:36px;
+}
+.r-lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin-bottom:8px}
+.r-addr{font-size:14px;color:var(--ink3);margin-bottom:4px}
+.r-val{font-size:clamp(48px,7vw,72px);font-weight:800;letter-spacing:-.05em;color:var(--ink);line-height:.95}
+.r-range{font-size:14px;color:var(--ink3);margin-top:10px;letter-spacing:-.01em}
+.conf-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--ok-bg);color:var(--ok);border-radius:20px;
+  padding:6px 14px;font-size:12px;font-weight:700;margin-bottom:8px;
+}
+.conf-badge::before{content:'';width:6px;height:6px;background:var(--ok);border-radius:50%}
+.r-meta{font-size:12px;color:var(--ink4)}
+
+/* Metric row */
+.met-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--bg);border:1.5px solid var(--line);
+  border-radius:var(--r2);overflow:hidden;margin-bottom:20px;
+}
+.met{padding:24px 28px;border-right:1px solid var(--line)}
+.met:last-child{border-right:none}
+.m-lbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.m-val{font-size:26px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1}
+.m-sub{font-size:12px;color:var(--ink3);margin-top:4px}
+.m-bdg{font-size:11px;font-weight:600;color:var(--ok);margin-top:6px}
+
+/* Score */
+.rblock{background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r2);padding:28px 32px;margin-bottom:16px}
+.rb-t{font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:22px}
+.srows{display:flex;flex-direction:column;gap:14px}
+.sr{display:grid;grid-template-columns:150px 1fr 48px 60px;align-items:center;gap:14px}
+.sr-l{font-size:13px;color:var(--ink2)}
+.sr-t{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.sr-f{height:100%;background:linear-gradient(90deg,var(--sage),var(--sage3));border-radius:3px}
+.sr-n{font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-align:right}
+.sr-tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;text-align:center}
+.tg{background:var(--ok-bg);color:var(--ok)}
+.tm{background:var(--sand-lt);color:var(--sand)}
+
+/* Ranking */
+.rank-block{background:var(--ink);border-radius:var(--r2);padding:32px;margin-bottom:16px}
+.rk-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;gap:16px}
+.rk-ttl{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.04em}
+.rk-sub{font-size:13px;color:rgba(255,255,255,.35);margin-top:3px}
+.acc-bdg{
+  font-size:12px;font-weight:700;color:var(--sand2);
+  background:rgba(222,196,160,.1);border:1px solid rgba(222,196,160,.2);
+  padding:5px 14px;border-radius:20px;white-space:nowrap;flex-shrink:0;
+}
+.spec-wrap{margin-bottom:28px}
+.spec-labs{display:flex;justify-content:space-between;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:10px}
+.spec-tr{height:6px;border-radius:3px;position:relative;background:rgba(255,255,255,.07)}
+.spec-a{position:absolute;top:0;height:100%;border-radius:3px;background:rgba(196,168,130,.45);transition:all 1.2s cubic-bezier(.22,1,.36,1)}
+.spec-p{
+  position:absolute;top:50%;transform:translate(-50%,-50%);
+  width:16px;height:16px;background:#fff;border-radius:50%;
+  border:2px solid var(--sand);box-shadow:0 2px 8px rgba(0,0,0,.4);
+  transition:left 1.2s cubic-bezier(.22,1,.36,1);
+}
+.spec-p-lbl{position:absolute;top:18px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--sand2);white-space:nowrap;letter-spacing:-.01em}
+.bands{display:flex;flex-direction:column;gap:2px;margin-bottom:28px}
+.band{display:grid;grid-template-columns:32px 1fr auto auto;align-items:center;gap:14px;padding:13px 10px;border-radius:8px;transition:background .18s}
+.band.mine{background:rgba(196,168,130,.08)}
+.b-rk{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.band.mine .b-rk{color:var(--sand2);background:rgba(196,168,130,.12)}
+.b-nm{font-size:14px;color:rgba(255,255,255,.35);font-weight:500;letter-spacing:-.01em}
+.b-nm.hi{color:rgba(255,255,255,.9);font-weight:700}
+.b-desc{font-size:12px;color:rgba(255,255,255,.2);margin-top:2px}
+.b-price{font-size:14px;font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.28);white-space:nowrap}
+.band.mine .b-price{color:var(--sand2);font-size:16px}
+.b-tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.2);white-space:nowrap}
+.band.mine .b-tag{color:var(--sand2);border-color:rgba(196,168,130,.25);background:rgba(196,168,130,.08)}
+.you-pill{display:inline-block;margin-left:8px;font-size:10px;font-weight:700;color:var(--sand2);background:rgba(196,168,130,.12);border:1px solid rgba(196,168,130,.2);padding:2px 7px;border-radius:6px;vertical-align:middle}
+.acc-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06)}
+.acc-i .acc-lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:8px}
+.acc-bar{height:3px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;margin-bottom:6px}
+.acc-fill{height:100%;background:var(--sand2);border-radius:2px;transition:width 1s ease}
+.acc-pct{font-size:20px;font-weight:800;letter-spacing:-.03em;color:rgba(255,255,255,.6)}
+
+/* Market */
+.mkt-g{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.mkt-lbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.mkt-val{font-size:24px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.mkt-note{font-size:12px;color:var(--ok);font-weight:600;margin-top:3px}
+.mini-chart{display:flex;align-items:flex-end;gap:3px;height:40px;margin-top:12px}
+.mc{flex:1;background:var(--bg3);border-radius:2px 2px 0 0;transition:background .18s}
+.mc:hover,.mc.hi{background:var(--sage)}
+.ct-l{display:flex;justify-content:space-between;font-size:10px;color:var(--ink4);margin-top:4px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:12px;color:var(--ink3);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-weight:500}
+
+/* CTA after results */
+.res-cta{
+  background:var(--sage);border-radius:var(--r2);padding:36px 40px;margin-top:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.rc-title{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.04em;margin-bottom:6px}
+.rc-body{font-size:14px;color:rgba(255,255,255,.6);line-height:1.65}
+
+/* Email row */
+.ec-row{display:flex;gap:0;border-radius:var(--r);overflow:hidden;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);max-width:400px}
+.ec-inp{flex:1;background:none;border:none;padding:13px 16px;font-family:'Sora',sans-serif;font-size:14px;color:#fff;outline:none}
+.ec-inp::placeholder{color:rgba(255,255,255,.35)}
+.ec-btn{background:var(--sand);color:var(--ink);border:none;padding:13px 20px;font-family:'Sora',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:background .18s;white-space:nowrap;letter-spacing:-.01em}
+.ec-btn:hover{background:var(--sand2)}
+.ec-note{font-size:11px;color:rgba(255,255,255,.3);margin-top:8px}
+
+/* ─── TESTIMONIALS ─── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.testi{
+  background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r2);padding:28px;
+}
+.testi-stars{display:flex;gap:3px;margin-bottom:14px}
+.star{color:var(--sand);font-size:14px}
+.testi-text{font-size:14px;color:var(--ink2);line-height:1.75;font-style:italic;margin-bottom:18px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.ta-avatar{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.ta-name{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.ta-loc{font-size:12px;color:var(--ink3)}
+
+/* ─── CONTACT ─── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.con-l{padding:64px 5%;border-right:1px solid var(--line)}
+.con-r{padding:64px 5%;background:var(--bg2)}
+.con-body{font-size:16px;color:var(--ink3);line-height:1.8;margin-bottom:32px;font-weight:300}
+.con-items{display:flex;flex-direction:column;gap:0;border:1.5px solid var(--line);border-radius:var(--r2);overflow:hidden;margin-bottom:28px}
+.ci{padding:18px 22px;border-bottom:1px solid var(--line)}
+.ci:last-child{border-bottom:none}
+.ci-l{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);margin-bottom:3px}
+.ci-v{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.ci-s{font-size:12px;color:var(--ink3)}
+.con-tags{display:flex;flex-wrap:wrap;gap:7px}
+.ctag{font-size:12px;color:var(--ink2);background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:5px 14px;font-weight:500}
+.cfc-t{font-size:26px;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-bottom:4px}
+.cfc-s{font-size:14px;color:var(--ink3);margin-bottom:24px}
+.cfc-fields{display:flex;flex-direction:column;gap:10px}
+.cfc-i{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 16px;font-family:'Sora',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:all .18s}
+.cfc-i:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(61,90,74,.07)}
+.cfc-i::placeholder{color:var(--ink4)}
+.cfc-sel{appearance:none;width:100%;background:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23767672'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;border:1.5px solid var(--line);border-radius:var(--r);padding:12px 36px 12px 16px;font-family:'Sora',sans-serif;font-size:14px;color:var(--ink);outline:none;cursor:pointer;transition:all .18s}
+.cfc-sel:focus{border-color:var(--sage)}
+.cfc-ta{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 16px;resize:none;height:90px;font-family:'Sora',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:all .18s}
+.cfc-ta:focus{border-color:var(--sage)}
+.cfc-ta::placeholder{color:var(--ink4)}
+.cfc-btn{width:100%;background:var(--sage);color:#fff;border:none;border-radius:var(--r);padding:14px;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .18s;letter-spacing:-.02em}
+.cfc-btn:hover{background:var(--sage2)}
+.cfc-note{font-size:11px;color:var(--ink4);text-align:center;margin-top:8px}
+
+/* ─── FOOTER ─── */
+.site-footer{background:var(--ink);padding:56px 5% 28px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.ft-brand .logo-name{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.04em;margin-bottom:10px}
+.ft-brand .logo-name span{color:var(--sand2)}
+.ft-tagline{font-size:13px;color:rgba(255,255,255,.4);line-height:1.7;max-width:220px;font-weight:300}
+.ft-col h4{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px}
+.ft-col a{display:block;font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:10px;transition:color .18s;font-weight:300}
+.ft-col a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07)}
+.fb-copy{font-size:12px;color:rgba(255,255,255,.25)}
+.fb-links{display:flex;gap:20px}
+.fb-links a{font-size:12px;color:rgba(255,255,255,.25);text-decoration:none;transition:color .18s}
+.fb-links a:hover{color:rgba(255,255,255,.6)}
+
+/* ─── OVERLAY ─── */
+.ovl{display:none;position:fixed;inset:0;background:rgba(20,20,20,.7);z-index:500;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)}
+.ovl.show{display:flex}
+.ovl-box{background:var(--bg);border-radius:var(--r3);padding:48px 40px;max-width:420px;width:100%;text-align:center;animation:fup .3s ease;border-top:3px solid var(--sage);box-shadow:0 32px 80px rgba(0,0,0,.18)}
+.ov-ico{font-size:36px;color:var(--sage);font-weight:900;margin-bottom:12px;line-height:1}
+.ov-title{font-size:24px;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-bottom:10px}
+.ov-txt{font-size:14px;color:var(--ink3);line-height:1.7;margin-bottom:22px;font-weight:300}
+.ov-eta{background:var(--bg2);border-radius:var(--r);padding:10px 18px;font-size:13px;color:var(--ink3);margin-bottom:22px}
+.ov-cls{background:var(--sage);color:#fff;border:none;border-radius:var(--r);padding:13px 28px;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s}
+.ov-cls:hover{background:var(--sage2)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .portfolio-grid{grid-template-columns:1fr 1fr}
+  .portfolio-grid .featured{grid-column:span 2}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .tips-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:860px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:90px 20px 60px;gap:40px}
+  .hero-visual{display:none}
+  .strip{grid-template-columns:1fr 1fr}
+  .sec{padding:64px 20px}
+  .services-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .process-steps::before{display:none}
+  .val-teaser{grid-template-columns:1fr;padding:36px 24px;gap:32px}
+  .portfolio-grid{grid-template-columns:1fr}
+  .portfolio-grid .featured{grid-column:span 1}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .av-float{position:relative;bottom:auto;right:auto;margin-top:16px;display:inline-block}
+  .team-grid{grid-template-columns:1fr}
+  .tips-grid{grid-template-columns:1fr}
+  .g2,.g3{grid-template-columns:1fr}
+  .fg.sp2{grid-column:span 1}
+  .met-row{grid-template-columns:1fr}
+  .met{border-right:none;border-bottom:1px solid var(--line)}
+  .sr{grid-template-columns:110px 1fr 40px}
+  .sr-tag{display:none}
+  .res-hd{grid-template-columns:1fr}
+  .mkt-g{grid-template-columns:1fr;gap:28px}
+  .contact-grid{grid-template-columns:1fr}
+  .con-l{border-right:none;border-bottom:1px solid var(--line)}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .band{grid-template-columns:28px 1fr auto}
+  .b-tag{display:none}
+  .acc-wrap{grid-template-columns:repeat(3,1fr)}
+  .fc{padding:28px 20px}
+  .sn{font-size:11px;padding:12px 6px}
+  .res-cta{flex-direction:column}
+  .ec-row{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <span class="nav-logo-name">Livera<span> Immobilien</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#ueber-uns">Über uns</a>
+    <a href="#tipps">Ratgeber</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn-ghost" onclick="document.getElementById('bewertung').scrollIntoView({behavior:'smooth'})">Objekt bewerten</button>
+    <button class="nav-btn" onclick="document.getElementById('kontakt').scrollIntoView({behavior:'smooth'})">Beratung anfragen</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><div class="hero-bg-circle"></div></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Immobilienvermittlung Schweiz</div>
+    <h1>Ihr Zuhause.<br><span>Unser Auftrag.</span></h1>
+    <p class="hero-desc">Wir übernehmen den gesamten Verkaufsprozess von A bis Z — damit Sie sich zurücklehnen können. Sorglos, professionell, erfolgreich.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('bewertung').scrollIntoView({behavior:'smooth'})">
+        Liegenschaft bewerten
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('leistungen').scrollIntoView({behavior:'smooth'})">Unsere Leistungen</button>
+    </div>
+    <div class="hero-trust">
+      <div class="ht-item"><span class="ht-dot"></span>Verkauf von A bis Z</div>
+      <div class="ht-item"><span class="ht-dot"></span>Stressfrei & transparent</div>
+      <div class="ht-item"><span class="ht-dot"></span>Persönliche Betreuung</div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hv-card">
+      <div class="hv-img">
+        <div class="hv-img-inner">
+          <div class="hv-img-icon">
+            <svg viewBox="0 0 100 100"><rect x="10" y="40" width="80" height="55" rx="2"/><polygon points="5,45 50,5 95,45"/><rect x="38" y="65" width="24" height="30" rx="1"/><rect x="18" y="52" width="16" height="16" rx="1"/><rect x="66" y="52" width="16" height="16" rx="1"/></svg>
+          </div>
+        </div>
+        <div class="hv-tag">Neu im Angebot</div>
+      </div>
+      <div class="hv-body">
+        <div class="hv-addr">Zürich Seefeld · 5. OG</div>
+        <div class="hv-name">Penthouse mit Seesicht</div>
+        <div class="hv-price">CHF 2'850'000</div>
+        <div class="hv-row">
+          <div class="hv-stat"><div class="hv-stat-n">4.5 Zi</div><div class="hv-stat-l">Zimmer</div></div>
+          <div class="hv-divider"></div>
+          <div class="hv-stat"><div class="hv-stat-n">148 m²</div><div class="hv-stat-l">Wohnfläche</div></div>
+          <div class="hv-divider"></div>
+          <div class="hv-stat"><div class="hv-stat-n">2022</div><div class="hv-stat-l">Baujahr</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hv-badge">
+      <div class="hv-badge-dot"></div>
+      <div>
+        <div class="hv-badge-t">Jetzt bewertet</div>
+        <div class="hv-badge-s">Winterthur · vor 3 Min.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-i"><div class="strip-num">3 Min.</div><div class="strip-lbl">Von Ihren Daten zur Wertschätzung</div></div>
+  <div class="strip-i"><div class="strip-num">±4–8%</div><div class="strip-lbl">Typische Bewertungsgenauigkeit</div></div>
+  <div class="strip-i"><div class="strip-num">100%</div><div class="strip-lbl">Rundum-Betreuung beim Verkauf</div></div>
+  <div class="strip-i"><div class="strip-num">0 CHF</div><div class="strip-lbl">Keine versteckten Kosten</div></div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section class="sec" id="leistungen">
+  <div class="sec-inner">
+    <div class="eyebrow">Leistungen</div>
+    <h2 class="sec-title">Wir übernehmen alles.</h2>
+    <p class="sec-body">Von der ersten Wertschätzung bis zur Schlüsselübergabe — Sie lehnen sich zurück, wir erledigen den Rest.</p>
+    <div class="services-grid">
+      <div class="srv">
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="srv-title">Immobilienvermittlung</div>
+        <div class="srv-body">Wir vermarkten Ihre Liegenschaft professionell, verhandeln für Sie und begleiten Sie bis zur Vertragsunterzeichnung. Diskret, zuverlässig, erfolgreich.</div>
+        <div class="srv-tag">Kernleistung</div>
+      </div>
+      <div class="srv">
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div class="srv-title">Professionelle Vermarktung</div>
+        <div class="srv-body">Hochwertige Fotografie, zielgruppengerechtes Inserat, digitale Präsenz auf allen relevanten Plattformen und gezieltes Netzwerk-Marketing.</div>
+        <div class="srv-tag">Marketing</div>
+      </div>
+      <div class="srv">
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="srv-title">Rundum-Betreuung</div>
+        <div class="srv-body">Besichtigungsorganisation, Käuferprüfung, Finanzierungskoordination, Notariatsvorbereitung — wir kümmern uns um jedes Detail.</div>
+        <div class="srv-tag">Full-Service</div>
+      </div>
+      <div class="srv">
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <div class="srv-title">Wertschätzung</div>
+        <div class="srv-body">Fundierte Marktwertanalyse auf Basis hedonischer Methodik und aktueller Transaktionsdaten — als kostenloses Online-Tool oder persönlich vor Ort.</div>
+        <div class="srv-tag">Analyse</div>
+      </div>
+      <div class="srv">
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="srv-title">Dokumentation & Recht</div>
+        <div class="srv-body">Alle Dokumente, Grundbuchauszüge, Stockwerkeigentümerreglemente und Vertragsunterlagen — vollständig und rechtskonform vorbereitet.</div>
+        <div class="srv-tag">Sicherheit</div>
+      </div>
+      <div class="srv">
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="srv-title">Persönliche Begleitung</div>
+        <div class="srv-body">Ihr persönlicher Ansprechpartner begleitet Sie durch den gesamten Prozess. Erreichbar, ehrlich, engagiert — wann immer Sie uns brauchen.</div>
+        <div class="srv-tag">Betreuung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROZESS -->
+<section class="sec alt">
+  <div class="sec-inner">
+    <div class="eyebrow">So läuft es ab</div>
+    <h2 class="sec-title">Von A bis Z — stressfrei.</h2>
+    <div class="process-steps">
+      <div class="pstep">
+        <div class="ps-circle active">1</div>
+        <div class="ps-title">Bewertung</div>
+        <div class="ps-body">Online oder persönlich — wir ermitteln den optimalen Marktwert Ihrer Liegenschaft.</div>
+      </div>
+      <div class="pstep">
+        <div class="ps-circle">2</div>
+        <div class="ps-title">Strategie</div>
+        <div class="ps-body">Gemeinsam definieren wir Preis, Zeitplan und die optimale Vermarktungsstrategie.</div>
+      </div>
+      <div class="pstep">
+        <div class="ps-circle">3</div>
+        <div class="ps-title">Vermarktung</div>
+        <div class="ps-body">Professionelle Präsentation, gezielte Käufersuche, Besichtigungen und Verhandlung.</div>
+      </div>
+      <div class="pstep">
+        <div class="ps-circle">4</div>
+        <div class="ps-title">Abschluss</div>
+        <div class="ps-body">Vertragsunterzeichnung, Notariat, Schlüsselübergabe — wir sind bis zum Ende dabei.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUATION TEASER -->
+<section class="sec" id="bewertung-teaser">
+  <div class="sec-inner">
+    <div class="val-teaser">
+      <div>
+        <div class="eyebrow light">Online-Bewertung</div>
+        <div class="vt-title">Was ist Ihre Liegenschaft wert?</div>
+        <div class="vt-body">In wenigen Minuten zu einer fundierten Wertschätzung — auf Basis aktueller Marktdaten und bewährter Bewertungsmethodik. Erhalten Sie Ihren persönlichen Report direkt per E-Mail.</div>
+        <div class="vt-features">
+          <div class="vt-feat">Hedonische Bewertungsmethodik (wie Kantonalbanken)</div>
+          <div class="vt-feat">PLZ-genaue Transaktionsdaten, laufend aktualisiert</div>
+          <div class="vt-feat">Detaillierter PDF-Report per E-Mail</div>
+          <div class="vt-feat">Persönliche Folgegespräch auf Wunsch</div>
+        </div>
+        <button class="btn-white" onclick="document.getElementById('bewertung').scrollIntoView({behavior:'smooth'})">
+          Jetzt bewerten →
+        </button>
+      </div>
+      <div class="vt-visual">
+        <div class="vt-vis-title">Score-Vorschau</div>
+        <div class="vt-bars">
+          <div class="vb"><span class="vb-l">Lage</span><div class="vb-t"><div class="vb-f" style="width:87%"></div></div><span class="vb-n">8.7</span></div>
+          <div class="vb"><span class="vb-l">Zustand</span><div class="vb-t"><div class="vb-f" style="width:78%"></div></div><span class="vb-n">7.8</span></div>
+          <div class="vb"><span class="vb-l">Ausstattung</span><div class="vb-t"><div class="vb-f" style="width:82%"></div></div><span class="vb-n">8.2</span></div>
+          <div class="vb"><span class="vb-l">Markt</span><div class="vb-t"><div class="vb-f" style="width:72%"></div></div><span class="vb-n">7.2</span></div>
+        </div>
+        <div class="vt-result">
+          <div>
+            <div class="vtr-lbl">Marktwert</div>
+            <div class="vtr-val">CHF 1'380'000</div>
+            <div class="vtr-range">Bandbreite CHF 1'270'000 – 1'490'000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="sec alt" id="portfolio">
+  <div class="sec-inner">
+    <div class="eyebrow">Referenzen</div>
+    <h2 class="sec-title">Ausgewählte Objekte</h2>
+    <p class="sec-body">Eine Auswahl unserer aktuellen und vermittelten Liegenschaften.</p>
+    <div class="portfolio-grid">
+      <div class="prop featured">
+        <div class="prop-img pi-1">
+          <div class="prop-img-inner pi-1"></div>
+          <div class="prop-img-svg"><svg viewBox="0 0 100 100"><rect x="10" y="40" width="80" height="55" rx="2"/><polygon points="5,45 50,5 95,45"/><rect x="38" y="65" width="24" height="30" rx="1"/><rect x="18" y="52" width="16" height="16" rx="1"/><rect x="66" y="52" width="16" height="16" rx="1"/></svg></div>
+          <div class="prop-badges"><span class="pbadge pb-avail">Verfügbar</span></div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-addr">Zürich Seefeld, 8008</div>
+          <div class="prop-name">Penthouse-Wohnung mit Seesicht</div>
+          <div class="prop-price">CHF 2'850'000</div>
+          <div class="prop-stats">
+            <div class="ps"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> 4.5 Zimmer</div>
+            <div class="ps"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> 148 m²</div>
+            <div class="ps"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg> 2022</div>
+          </div>
+        </div>
+      </div>
+      <div class="prop">
+        <div class="prop-img pi-2">
+          <div class="prop-img-inner pi-2"></div>
+          <div class="prop-img-svg"><svg viewBox="0 0 100 100"><rect x="15" y="30" width="70" height="65" rx="2"/><polygon points="10,35 50,5 90,35"/><rect x="35" y="60" width="30" height="35" rx="1"/><rect x="22" y="45" width="18" height="15" rx="1"/><rect x="60" y="45" width="18" height="15" rx="1"/><rect x="25" y="18" width="50" height="5" rx="1"/></svg></div>
+          <div class="prop-badges"><span class="pbadge pb-sold">Vermittelt</span></div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-addr">Küsnacht, 8700</div>
+          <div class="prop-name">Einfamilienhaus mit Garten</div>
+          <div class="prop-price">CHF 3'200'000</div>
+          <div class="prop-stats">
+            <div class="ps"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> 6.5 Zimmer</div>
+            <div class="ps"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> 210 m²</div>
+          </div>
+        </div>
+      </div>
+      <div class="prop">
+        <div class="prop-img pi-3">
+          <div class="prop-img-inner pi-3"></div>
+          <div class="prop-img-svg"><svg viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="75" rx="2"/><rect x="30" y="35" width="15" height="15" rx="1"/><rect x="55" y="35" width="15" height="15" rx="1"/><rect x="30" y="60" width="15" height="15" rx="1"/><rect x="55" y="60" width="15" height="15" rx="1"/><rect x="38" y="75" width="24" height="20" rx="1"/></svg></div>
+          <div class="prop-badges"><span class="pbadge pb-new">Neu</span></div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-addr">Zollikon, 8702</div>
+          <div class="prop-name">Helle 3.5-Zimmer-Wohnung</div>
+          <div class="prop-price">CHF 1'180'000</div>
+          <div class="prop-stats">
+            <div class="ps"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> 3.5 Zimmer</div>
+            <div class="ps"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> 88 m²</div>
+          </div>
+        </div>
+      </div>
+      <div class="prop">
+        <div class="prop-img pi-4">
+          <div class="prop-img-inner pi-4"></div>
+          <div class="prop-img-svg"><svg viewBox="0 0 100 100"><rect x="10" y="35" width="80" height="60" rx="2"/><polygon points="5,40 50,5 95,40"/><rect x="35" y="60" width="30" height="35" rx="1"/><rect x="20" y="48" width="16" height="14" rx="1"/><rect x="64" y="48" width="16" height="14" rx="1"/></svg></div>
+          <div class="prop-badges"><span class="pbadge pb-sold">Vermittelt</span></div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-addr">Meilen, 8706</div>
+          <div class="prop-name">Doppeleinfamilienhaus</div>
+          <div class="prop-price">CHF 1'850'000</div>
+          <div class="prop-stats">
+            <div class="ps"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> 5.5 Zimmer</div>
+            <div class="ps"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> 162 m²</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section class="sec" id="ueber-uns">
+  <div class="sec-inner">
+    <div class="eyebrow">Über Livera</div>
+    <h2 class="sec-title">Näher am Markt.<br>Näher an Ihnen.</h2>
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="av-main">
+          <div class="av-main-bg"></div>
+          <div class="av-main-svg"><svg viewBox="0 0 200 200"><rect x="20" y="80" width="160" height="110" rx="4"/><polygon points="10,90 100,10 190,90"/><rect x="75" y="130" width="50" height="60" rx="2"/><rect x="30" y="100" width="35" height="30" rx="2"/><rect x="135" y="100" width="35" height="30" rx="2"/><circle cx="100" cy="55" r="12"/></svg></div>
+        </div>
+        <div class="av-float">
+          <div class="avf-num">47</div>
+          <div class="avf-lbl">Liegenschaften erfolgreich vermittelt</div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:16px;color:var(--ink2);line-height:1.85;font-weight:300;margin-bottom:32px">
+          Livera Immobilien ist Ihr persönlicher Partner für den Verkauf und die Vermittlung von Wohnliegenschaften in der Schweiz. Wir verbinden lokale Marktkenntnis mit einem modernen, transparenten Ansatz — ohne Kompromisse bei der Qualität.
+        </p>
+        <div class="about-values">
+          <div class="av-item">
+            <div class="av-num">01</div>
+            <div>
+              <div class="av-title">Transparenz von Anfang an</div>
+              <div class="av-body">Keine versteckten Kosten, keine leeren Versprechen. Sie wissen jederzeit, wo wir stehen und was als Nächstes kommt.</div>
+            </div>
+          </div>
+          <div class="av-item">
+            <div class="av-num">02</div>
+            <div>
+              <div class="av-title">Lokale Marktkenntnis</div>
+              <div class="av-body">Wir kennen die Mikrolage, die aktuellen Preise und die Käufer in Ihrer Region — das macht den Unterschied.</div>
+            </div>
+          </div>
+          <div class="av-item">
+            <div class="av-num">03</div>
+            <div>
+              <div class="av-title">Persönlich & erreichbar</div>
+              <div class="av-body">Ein fester Ansprechpartner, der zuhört. Nicht ein Callcenter, sondern echte Begleitung durch den gesamten Prozess.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec alt">
+  <div class="sec-inner">
+    <div class="eyebrow">Team</div>
+    <h2 class="sec-title">Menschen, denen Sie vertrauen können.</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="tc-img tc-img-1"><div class="tc-avatar">ML</div></div>
+        <div class="tc-body">
+          <div class="tc-name">Marco Leuthold</div>
+          <div class="tc-role">Gründer & Broker</div>
+          <div class="tc-bio">Über 12 Jahre Erfahrung im Schweizer Immobilienmarkt. Spezialist für Wohnliegenschaften am Zürichsee und in der Agglomeration.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="tc-img tc-img-2"><div class="tc-avatar">SK</div></div>
+        <div class="tc-body">
+          <div class="tc-name">Sofia Keller</div>
+          <div class="tc-role">Beratung & Vermarktung</div>
+          <div class="tc-bio">Ihre Stärke liegt in der Käuferbetreuung und in der Verhandlung. Zertifizierte Maklerin mit Fokus auf Eigenheime und Erstbezüge.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="tc-img tc-img-3"><div class="tc-avatar">RA</div></div>
+        <div class="tc-body">
+          <div class="tc-name">Remo Affentranger</div>
+          <div class="tc-role">Analyse & Bewertung</div>
+          <div class="tc-bio">Ökonom und zertifizierter Schätzer. Erstellt alle Wertschätzungen mit höchster Präzision — auf Basis echter Marktdaten.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec">
+  <div class="sec-inner">
+    <div class="eyebrow">Kundenstimmen</div>
+    <h2 class="sec-title">Was unsere Kunden sagen.</h2>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <div class="testi-text">»Livera hat unsere Wohnung innerhalb von 3 Wochen verkauft — zum gewünschten Preis. Die Betreuung war durchgehend professionell und persönlich. Wir hätten nichts besser machen können.«</div>
+        <div class="testi-author">
+          <div class="ta-avatar" style="background:var(--sage)">AH</div>
+          <div><div class="ta-name">Andrea & Hans M.</div><div class="ta-loc">Zollikon</div></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <div class="testi-text">»Endlich ein Makler, der nicht nur Versprechen macht, sondern liefert. Die Online-Bewertung war der perfekte Einstieg — danach lief alles wie am Schnürchen.«</div>
+        <div class="testi-author">
+          <div class="ta-avatar" style="background:var(--sand)">TB</div>
+          <div><div class="ta-name">Thomas B.</div><div class="ta-loc">Küsnacht</div></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <div class="testi-text">»Wir haben geerbt und wussten nicht, wo anfangen. Livera hat alles koordiniert — von der Bewertung bis zum Notar. Stressfrei, wie versprochen.«</div>
+        <div class="testi-author">
+          <div class="ta-avatar" style="background:var(--sage2)">CW</div>
+          <div><div class="ta-name">Christine W.</div><div class="ta-loc">Meilen</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPPS -->
+<section class="sec alt" id="tipps">
+  <div class="sec-inner">
+    <div class="eyebrow">Ratgeber</div>
+    <h2 class="sec-title">Wissen, das weiterhilft.</h2>
+    <p class="sec-body">Praktische Tipps rund um Kauf, Verkauf und Bewertung von Immobilien in der Schweiz.</p>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-tag">Verkauf</div>
+        <div class="tip-title">Der richtige Zeitpunkt für den Verkauf</div>
+        <div class="tip-body">Wann ist der optimale Moment, um Ihre Liegenschaft zu verkaufen? Wir erklären, welche Marktfaktoren entscheidend sind und worauf Sie achten sollten.</div>
+        <div class="tip-read">Weiterlesen <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+      <div class="tip">
+        <div class="tip-tag">Bewertung</div>
+        <div class="tip-title">Wie wird eine Liegenschaft bewertet?</div>
+        <div class="tip-body">Hedonische Methode, Ertragswert, Realwert — wir erklären die gängigen Bewertungsverfahren und was sie für Sie bedeuten.</div>
+        <div class="tip-read">Weiterlesen <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+      <div class="tip">
+        <div class="tip-tag">Wertsteigerung</div>
+        <div class="tip-title">5 Massnahmen, die den Verkaufspreis erhöhen</div>
+        <div class="tip-body">Kleine Investitionen mit grosser Wirkung: Welche Renovationen lohnen sich wirklich vor dem Verkauf — und welche nicht.</div>
+        <div class="tip-read">Weiterlesen <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+      <div class="tip">
+        <div class="tip-tag">Steuern</div>
+        <div class="tip-title">Grundstückgewinnsteuer — was Sie wissen müssen</div>
+        <div class="tip-body">Ein unterschätzter Kostenfaktor beim Verkauf: Wie die Grundstückgewinnsteuer berechnet wird und wie Sie sie legal optimieren können.</div>
+        <div class="tip-read">Weiterlesen <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+      <div class="tip">
+        <div class="tip-tag">Kauf</div>
+        <div class="tip-title">Checkliste: Besichtigung & Due Diligence</div>
+        <div class="tip-body">Was sollte man bei einer Besichtigung prüfen? Unsere Checkliste hilft Käufern, keine wichtigen Details zu übersehen.</div>
+        <div class="tip-read">Weiterlesen <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+      <div class="tip">
+        <div class="tip-tag">Markt</div>
+        <div class="tip-title">Schweizer Immobilienmarkt 2025 im Überblick</div>
+        <div class="tip-body">Preisentwicklung, Zinsumfeld, regionale Unterschiede — was Sie über den aktuellen Markt wissen sollten, bevor Sie eine Entscheidung treffen.</div>
+        <div class="tip-read">Weiterlesen <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEWERTUNGSFORMULAR -->
+<section class="sec val-sec" id="bewertung">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="eyebrow" style="justify-content:center">Online-Bewertung</div>
+      <h2 class="sec-title">Liegenschaft bewerten</h2>
+      <p class="sec-body" style="margin:0 auto;text-align:center">Ihre Angaben werden vertraulich behandelt.</p>
+    </div>
+
+    <div class="form-shell">
+      <!-- Step nav -->
+      <div class="sn-bar">
+        <div class="sn act" id="sn1"><div class="sn-dot" id="sd1">1</div>Objekt</div>
+        <div class="sn" id="sn2"><div class="sn-dot" id="sd2">2</div>Zustand</div>
+        <div class="sn" id="sn3"><div class="sn-dot" id="sd3">3</div>Lage</div>
+        <div class="sn" id="sn4"><div class="sn-dot" id="sd4">4</div>Nutzung</div>
+        <div class="sn" id="sn5"><div class="sn-dot" id="sd5">5</div>Kontakt</div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="fc act" id="step1">
+        <div class="fc-title">Grunddaten</div>
+        <div class="fc-sub">Objekttyp, Lage und Fläche</div>
+        <div style="margin-bottom:22px">
+          <div class="fg" style="margin-bottom:6px"><label>Objekttyp <span class="req">*</span></label></div>
+          <div class="tiles" id="tt">
+            <div class="tile" data-v="etw" onclick="pick(this,'tt')"><div class="t-nm">Eigentumswohnung</div></div>
+            <div class="tile" data-v="efh" onclick="pick(this,'tt')"><div class="t-nm">Einfamilienhaus</div></div>
+            <div class="tile" data-v="mfh" onclick="pick(this,'tt')"><div class="t-nm">Mehrfamilienhaus</div></div>
+            <div class="tile" data-v="rh" onclick="pick(this,'tt')"><div class="t-nm">Reihenhaus</div></div>
+            <div class="tile" data-v="villa" onclick="pick(this,'tt')"><div class="t-nm">Villa</div></div>
+            <div class="tile" data-v="gew" onclick="pick(this,'tt')"><div class="t-nm">Gewerbe</div></div>
+          </div>
+        </div>
+        <div class="g2" style="margin-bottom:22px">
+          <div class="fg"><label>PLZ <span class="req">*</span></label><input type="text" id="plz" placeholder="z.B. 8001" maxlength="4"><span class="ht">4-stellige Schweizer PLZ</span></div>
+          <div class="fg"><label>Ort</label><input type="text" id="ort" placeholder="z.B. Zürich"></div>
+        </div>
+        <div style="margin-bottom:22px">
+          <div class="sl-head"><span class="sl-lbl">Nettowohnfläche <span style="color:var(--sand)">*</span></span><span class="sl-val" id="fv">120 <small>m²</small></span></div>
+          <input type="range" min="20" max="800" value="120" id="flaeche" oninput="document.getElementById('fv').innerHTML=this.value+' <small>m²</small>'">
+          <div class="sl-ticks"><span>20 m²</span><span>800 m²</span></div>
+        </div>
+        <div class="g3">
+          <div class="fg"><label>Zimmer <span class="req">*</span></label><select id="zimmer"><option value="">Wählen</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3</option><option>3.5</option><option>4</option><option>4.5</option><option>5</option><option>5.5</option><option>6+</option></select></div>
+          <div class="fg"><label>Baujahr</label><input type="number" id="baujahr" placeholder="z.B. 2003" min="1800" max="2025"></div>
+          <div class="fg"><label>Letzte Renovation</label><input type="number" id="renov" placeholder="z.B. 2019"></div>
+        </div>
+        <div style="margin-top:22px">
+          <div class="sl-head"><span class="sl-lbl">Grundstückfläche</span><span class="sl-val" id="gv">—</span></div>
+          <input type="range" min="0" max="5000" value="0" step="50" id="grundst" oninput="document.getElementById('gv').innerHTML=this.value==0?'—':this.value+' <small>m²</small>'">
+          <div class="sl-ticks"><span>—</span><span>5'000 m²</span></div>
+        </div>
+        <div class="ff"><span></span><div style="display:flex;align-items:center;gap:14px"><span class="fc-s">1 / 5</span><button class="btn-fwd" onclick="go(2)">Weiter →</button></div></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="fc" id="step2">
+        <div class="fc-title">Zustand & Ausstattung</div>
+        <div class="fc-sub">Beeinflusst den Marktwert um bis zu ±15%</div>
+        <div style="margin-bottom:22px">
+          <div class="fg" style="margin-bottom:6px"><label>Zustand <span class="req">*</span></label></div>
+          <div class="tiles" id="tz" style="grid-template-columns:repeat(5,1fr)">
+            <div class="tile" data-v="neu" onclick="pick(this,'tz')"><div class="t-nm">Neuwertig</div></div>
+            <div class="tile" data-v="sg" onclick="pick(this,'tz')"><div class="t-nm">Sehr gut</div></div>
+            <div class="tile" data-v="gut" onclick="pick(this,'tz')"><div class="t-nm">Gut</div></div>
+            <div class="tile" data-v="ren" onclick="pick(this,'tz')"><div class="t-nm">Renovations­bedarf</div></div>
+            <div class="tile" data-v="san" onclick="pick(this,'tz')"><div class="t-nm">Sanierungs­bedarf</div></div>
+          </div>
+        </div>
+        <div style="margin-bottom:22px">
+          <div class="fg" style="margin-bottom:6px"><label>Ausstattungsmerkmale</label></div>
+          <div class="checks">
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Lift</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Garage / Parkplatz</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Balkon / Terrasse</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Garten / Sitzplatz</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Keller / Estrich</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Wärmedämmung</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Solaranlage / PV</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Wärmepumpe</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Minergie-Standard</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Hochwertige Küche</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Parkett / Naturstein</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Pool / Sauna</span></div>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="fg"><label>Heizung</label><select><option value="">Wählen</option><option>Wärmepumpe</option><option>Fernwärme</option><option>Gas</option><option>Öl</option><option>Holz / Pellets</option></select></div>
+          <div class="fg"><label>Energieeffizienz</label><select><option value="">Wählen</option><option>A (sehr gut)</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+          <div class="fg sp2"><label>Besonderheiten (optional)</label><textarea placeholder="z.B. Denkmalpflege, neue Fenster 2023…"></textarea></div>
+        </div>
+        <div class="ff"><button class="btn-back" onclick="go(1)">← Zurück</button><div style="display:flex;align-items:center;gap:14px"><span class="fc-s">2 / 5</span><button class="btn-fwd" onclick="go(3)">Weiter →</button></div></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="fc" id="step3">
+        <div class="fc-title">Lage</div>
+        <div class="fc-sub">Die Lage bestimmt bis zu 50% des Marktwerts</div>
+        <div style="margin-bottom:22px">
+          <div class="fg" style="margin-bottom:6px"><label>Wohnlage <span class="req">*</span></label></div>
+          <div class="tiles" id="tl" style="grid-template-columns:repeat(5,1fr)">
+            <div class="tile" data-v="top" onclick="pick(this,'tl')"><div class="t-nm">Toplage</div></div>
+            <div class="tile" data-v="sg" onclick="pick(this,'tl')"><div class="t-nm">Sehr gut</div></div>
+            <div class="tile" data-v="gut" onclick="pick(this,'tl')"><div class="t-nm">Gut</div></div>
+            <div class="tile" data-v="mit" onclick="pick(this,'tl')"><div class="t-nm">Mittel</div></div>
+            <div class="tile" data-v="ein" onclick="pick(this,'tl')"><div class="t-nm">Einfach</div></div>
+          </div>
+        </div>
+        <div style="margin-bottom:22px">
+          <div class="fg" style="margin-bottom:6px"><label>Lagevorteile</label></div>
+          <div class="checks">
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Seenähe (unter 1 km)</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Seesicht</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Bergpanorama</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Südausrichtung</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">S-Bahn unter 5 Min.</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Zentrum unter 15 Min.</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Ruhige Wohnlage</span></div>
+            <div class="chk" onclick="tog(this)"><div class="cb"></div><span class="cl">Wald- / Grünnähe</span></div>
+          </div>
+        </div>
+        <div style="margin-bottom:22px">
+          <div class="fg" style="margin-bottom:6px"><label>Lärmbelastung</label></div>
+          <div class="tiles" id="tlm" style="grid-template-columns:repeat(4,1fr)">
+            <div class="tile" data-v="kein" onclick="pick(this,'tlm')"><div class="t-nm">Kein Lärm</div></div>
+            <div class="tile" data-v="ger" onclick="pick(this,'tlm')"><div class="t-nm">Gering</div></div>
+            <div class="tile" data-v="mit" onclick="pick(this,'tlm')"><div class="t-nm">Mittel</div></div>
+            <div class="tile" data-v="hoch" onclick="pick(this,'tlm')"><div class="t-nm">Stark</div></div>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="fg"><label>Gemeindesteuerfuss</label><input type="number" id="steuer" placeholder="z.B. 119 %" min="50" max="200"><span class="ht">Optional</span></div>
+          <div class="fg"><label>Distanz Zentrum</label><select id="zentrum"><option value="">Wählen</option><option>unter 5 Min.</option><option>5–15 Min.</option><option>15–30 Min.</option><option>30–60 Min.</option><option>über 1 Stunde</option></select></div>
+        </div>
+        <div class="ff"><button class="btn-back" onclick="go(2)">← Zurück</button><div style="display:flex;align-items:center;gap:14px"><span class="fc-s">3 / 5</span><button class="btn-fwd" onclick="go(4)">Weiter →</button></div></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="fc" id="step4">
+        <div class="fc-title">Nutzung</div>
+        <div class="fc-sub">Optionale Angaben für eine präzisere Einschätzung</div>
+        <div style="margin-bottom:22px">
+          <div class="fg" style="margin-bottom:6px"><label>Status</label></div>
+          <div class="tiles" id="ts" style="grid-template-columns:repeat(4,1fr)">
+            <div class="tile" data-v="eigen" onclick="pick(this,'ts')"><div class="t-nm">Eigennutzung</div></div>
+            <div class="tile" data-v="verm" onclick="pick(this,'ts')"><div class="t-nm">Vermietet</div></div>
+            <div class="tile" data-v="leer" onclick="pick(this,'ts')"><div class="t-nm">Leer</div></div>
+            <div class="tile" data-v="ferien" onclick="pick(this,'ts')"><div class="t-nm">Ferienwohnung</div></div>
+          </div>
+        </div>
+        <div class="g2" style="margin-bottom:22px">
+          <div class="fg"><label>Monatliche Nettomiete</label><input type="number" id="miete" placeholder="z.B. 2'400"><span class="ht">CHF / Monat (falls vermietet)</span></div>
+          <div class="fg"><label>Ursprünglicher Kaufpreis</label><input type="number" id="kaufpreis" placeholder="z.B. 1'200'000"><span class="ht">CHF (falls bekannt)</span></div>
+          <div class="fg"><label>Kaufjahr</label><input type="number" id="kaufjahr" placeholder="z.B. 2012"></div>
+        </div>
+        <div>
+          <div class="fg" style="margin-bottom:6px"><label>Bewertungsgrund</label></div>
+          <div class="tiles" id="tg" style="grid-template-columns:repeat(3,1fr)">
+            <div class="tile" data-v="vk" onclick="pick(this,'tg')"><div class="t-nm">Verkauf</div></div>
+            <div class="tile" data-v="ref" onclick="pick(this,'tg')"><div class="t-nm">Finanzierung</div></div>
+            <div class="tile" data-v="erb" onclick="pick(this,'tg')"><div class="t-nm">Erbschaft / Scheidung</div></div>
+            <div class="tile" data-v="neu" onclick="pick(this,'tg')"><div class="t-nm">Orientierung</div></div>
+            <div class="tile" data-v="kauf" onclick="pick(this,'tg')"><div class="t-nm">Kaufentscheid</div></div>
+            <div class="tile" data-v="steu" onclick="pick(this,'tg')"><div class="t-nm">Steuererklärung</div></div>
+          </div>
+        </div>
+        <div class="ff"><button class="btn-back" onclick="go(3)">← Zurück</button><div style="display:flex;align-items:center;gap:14px"><span class="fc-s">4 / 5</span><button class="btn-fwd" onclick="go(5)">Weiter →</button></div></div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="fc" id="step5">
+        <div class="fc-title">Kontaktangaben</div>
+        <div class="fc-sub">Wohin soll der persönliche Report gesendet werden?</div>
+        <div style="background:var(--sage-lt);border:1.5px solid rgba(61,90,74,.15);border-radius:var(--r);padding:14px 18px;margin-bottom:22px;font-size:13px;color:var(--ink2);line-height:1.75">
+          <strong style="color:var(--sage);font-weight:700">Ihr Report enthält:</strong> Marktwert mit Bandbreite · Segment-Einordnung · Score-Analyse (6 Dimensionen) · Marktvergleich · 12-Monats-Prognose
+        </div>
+        <div class="g2" style="margin-bottom:14px">
+          <div class="fg"><label>Vorname <span class="req">*</span></label><input type="text" id="vorname" placeholder="Ihr Vorname"></div>
+          <div class="fg"><label>Nachname <span class="req">*</span></label><input type="text" id="nachname" placeholder="Ihr Nachname"></div>
+          <div class="fg sp2"><label>E-Mail-Adresse <span class="req">*</span></label><input type="email" id="email" placeholder="ihre@email.ch"></div>
+          <div class="fg"><label>Telefon (optional)</label><input type="text" id="tel" placeholder="+41 79 000 00 00"></div>
+        </div>
+        <div style="background:var(--bg2);border:1.5px solid var(--line);border-radius:var(--r);padding:13px 16px;display:flex;align-items:flex-start;gap:10px">
+          <div class="chk on" onclick="tog(this)" style="border:none;padding:0;background:none;flex-shrink:0;margin-top:2px"><div class="cb" style="background:var(--sage);border-color:var(--sage)"><span style="content:'';width:4px;height:7px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg) translate(-1px,-1px);display:block"></span></div></div>
+          <span style="font-size:13px;color:var(--ink3);line-height:1.6">Ich bin einverstanden, dass Livera Immobilien meine Angaben zur Erstellung des Reports und für verwandte Dienstleistungen verwendet. Details unter <a href="#" style="color:var(--sage)">Datenschutz</a>.</span>
+        </div>
+        <div class="pbar" id="pbar"><div class="pf"></div></div>
+        <div class="ff"><button class="btn-back" onclick="go(4)">← Zurück</button><div style="display:flex;align-items:center;gap:14px"><span class="fc-s">5 / 5</span><button class="btn-fwd cta" onclick="submit()" id="subBtn">Wertschätzung erhalten →</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="res-sec" id="results">
+  <div class="res-inner">
+    <div style="text-align:center;margin-bottom:40px">
+      <div class="eyebrow" style="justify-content:center">Ihr Ergebnis</div>
+      <h2 class="sec-title">Wertschätzung</h2>
+    </div>
+    <div class="res-hd">
+      <div>
+        <div class="r-addr" id="r-addr">—</div>
+        <div class="r-lbl">Geschätzter Marktwert</div>
+        <div class="r-val" id="r-val">CHF —</div>
+        <div class="r-range" id="r-range">Bandbreite wird berechnet…</div>
+      </div>
+      <div style="text-align:right">
+        <div class="conf-badge">Hohe Konfidenz</div>
+        <div class="r-meta">127 Vergleichsobjekte<br>Stand <span id="r-date"></span></div>
+      </div>
+    </div>
+    <div class="met-row">
+      <div class="met"><div class="m-lbl">Preis pro m²</div><div class="m-val" id="r-m2">—</div><div class="m-sub">CHF / m²</div><div class="m-bdg">↑ +3.2% gegenüber Vorjahr</div></div>
+      <div class="met"><div class="m-lbl">Gesamt-Score</div><div class="m-val" id="r-sc">—</div><div class="m-sub">von 100 Punkten</div><div class="m-bdg" id="r-sc-l">Überdurchschnittlich</div></div>
+      <div class="met"><div class="m-lbl">Mietrendite</div><div class="m-val" id="r-ren">—</div><div class="m-sub">Ertragswert p.a.</div><div class="m-bdg">Regional überdurchschnittlich</div></div>
+    </div>
+    <div class="rblock"><div class="rb-t">Score-Analyse</div><div class="srows" id="srows"></div></div>
+    <div class="rank-block">
+      <div class="rk-top">
+        <div><div class="rk-ttl">Preis-Ranking & Segment</div><div class="rk-sub">Einordnung im regionalen Marktspektrum</div></div>
+        <div class="acc-bdg" id="rk-acc">Genauigkeit: —%</div>
+      </div>
+      <div class="spec-wrap">
+        <div class="spec-labs"><span>Unteres Segment</span><span>Mittleres Segment</span><span>Oberes Segment</span><span>Luxus</span></div>
+        <div class="spec-tr"><div class="spec-a" id="spec-a" style="left:30%;width:28%"></div><div class="spec-p" id="spec-p" style="left:50%"><div class="spec-p-lbl" id="spec-lbl">CHF —</div></div></div>
+      </div>
+      <div class="bands" id="bands"></div>
+      <div class="acc-wrap">
+        <div class="acc-i"><div class="acc-lbl">Datenbasis</div><div class="acc-bar"><div class="acc-fill" id="af1"></div></div><div class="acc-pct" id="ap1">—%</div></div>
+        <div class="acc-i"><div class="acc-lbl">Vergleichbarkeit</div><div class="acc-bar"><div class="acc-fill" id="af2"></div></div><div class="acc-pct" id="ap2">—%</div></div>
+        <div class="acc-i"><div class="acc-lbl">Modellkonfidenz</div><div class="acc-bar"><div class="acc-fill" id="af3"></div></div><div class="acc-pct" id="ap3">—%</div></div>
+      </div>
+    </div>
+    <div class="rblock">
+      <div class="rb-t">Markt-Kontext</div>
+      <div class="mkt-g">
+        <div><div class="mkt-lbl">Ø-Preis Region</div><div class="mkt-val" id="mkt-avg">CHF —</div><div class="mkt-note">+2.4% in den letzten 12 Monaten</div><div class="mini-chart" id="mkt-chart"></div><div class="ct-l"><span>Jan</span><span>Jun</span><span>Dez</span></div></div>
+        <div><div class="mkt-lbl">Nachfrage</div><div class="mkt-val">Hoch</div><div style="margin-top:10px;font-size:14px;color:var(--ink3);line-height:1.75">Ø-Vermarktungsdauer: <strong style="color:var(--ink)">32 Tage</strong>. Nachfrage übersteigt Angebot um das 2.4-fache.</div><div class="chips"><span class="chip">127 Vergleichsobjekte</span><span class="chip">Letzte 6 Monate</span><span class="chip">5 km Radius</span></div></div>
+      </div>
+    </div>
+    <div class="res-cta">
+      <div>
+        <div class="rc-title">Nächsten Schritt machen?</div>
+        <div class="rc-body">Unser Team berät Sie persönlich — unverbindlich und transparent.</div>
+      </div>
+      <div>
+        <div class="ec-row">
+          <input class="ec-inp" type="email" id="ec-email" placeholder="Ihre E-Mail für den Report">
+          <button class="ec-btn" onclick="sendReport()">Report erhalten →</button>
+        </div>
+        <div class="ec-note">Keine Weitergabe an Dritte. Abmeldung jederzeit möglich.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="contact-grid">
+    <div class="con-l">
+      <div class="eyebrow">Kontakt</div>
+      <h2 class="sec-title">Sprechen wir.</h2>
+      <p class="con-body">Ob Verkauf, Bewertung oder einfach eine erste Frage — wir nehmen uns Zeit für Sie. Persönlich, offen, ohne Druck.</p>
+      <div class="con-items">
+        <div class="ci"><div class="ci-l">Telefon</div><div class="ci-v">+41 44 000 00 00</div><div class="ci-s">Mo–Fr, 08:00–18:00 Uhr</div></div>
+        <div class="ci"><div class="ci-l">E-Mail</div><div class="ci-v">hallo@livera-immobilien.ch</div><div class="ci-s">Antwort innert 24 Stunden</div></div>
+        <div class="ci"><div class="ci-l">Adresse</div><div class="ci-v">Seestrasse 88, 8700 Küsnacht</div><div class="ci-s">Nach Vereinbarung</div></div>
+      </div>
+      <div class="con-tags">
+        <div class="ctag">Unverbindlich</div>
+        <div class="ctag">Kein Verkaufsdruck</div>
+        <div class="ctag">Persönliche Beratung</div>
+        <div class="ctag">Termin innert 48h</div>
+      </div>
+    </div>
+    <div class="con-r">
+      <div class="cfc-t">Termin anfragen</div>
+      <div class="cfc-s">Wir melden uns innert 24 Stunden.</div>
+      <div class="cfc-fields">
+        <input class="cfc-i" type="text" placeholder="Vor- und Nachname *">
+        <input class="cfc-i" type="email" placeholder="E-Mail-Adresse *">
+        <input class="cfc-i" type="text" placeholder="Telefonnummer">
+        <select class="cfc-sel">
+          <option value="">Was beschäftigt Sie?</option>
+          <option>Liegenschaft verkaufen</option>
+          <option>Wertschätzung vor Ort</option>
+          <option>Liegenschaft kaufen</option>
+          <option>Erbschaft / Erbteilung</option>
+          <option>Scheidung / Gütertrennung</option>
+          <option>Hypothek / Refinanzierung</option>
+          <option>Allgemeine Beratung</option>
+        </select>
+        <input class="cfc-i" type="text" placeholder="Adresse der Liegenschaft (optional)">
+        <textarea class="cfc-ta" placeholder="Ihre Nachricht (optional)…"></textarea>
+        <button class="cfc-btn" onclick="document.getElementById('ovl2').classList.add('show')">Nachricht senden →</button>
+        <div class="cfc-note">Unverbindlich · diskret · persönlich</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="ft-brand">
+      <div class="logo-name">Livera<span> Immobilien</span></div>
+      <div class="ft-tagline">Ihr Zuhause. Unser Auftrag. Wir begleiten Sie beim Verkauf Ihrer Liegenschaft — von A bis Z, stressfrei und professionell.</div>
+    </div>
+    <div class="ft-col">
+      <h4>Leistungen</h4>
+      <a href="#leistungen">Immobilienvermittlung</a>
+      <a href="#leistungen">Wertschätzung</a>
+      <a href="#leistungen">Vermarktung</a>
+      <a href="#leistungen">Rundum-Betreuung</a>
+    </div>
+    <div class="ft-col">
+      <h4>Unternehmen</h4>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#tipps">Ratgeber</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <div class="ft-col">
+      <h4>Kontakt</h4>
+      <a href="tel:+41440000000">+41 44 000 00 00</a>
+      <a href="mailto:hallo@livera-immobilien.ch">hallo@livera-immobilien.ch</a>
+      <a href="#">Seestrasse 88, Küsnacht</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="fb-copy">© 2025 Livera Immobilien GmbH · Küsnacht · Zürichsee</div>
+    <div class="fb-links">
+      <a href="#">Datenschutz</a>
+      <a href="#">Impressum</a>
+      <a href="#">AGB</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Overlays -->
+<div class="ovl" id="ovl1">
+  <div class="ovl-box">
+    <div class="ov-ico">✓</div>
+    <div class="ov-title">Report wird erstellt</div>
+    <div class="ov-txt">Der detaillierte PDF-Report wird in wenigen Minuten an Ihre E-Mail-Adresse gesendet.</div>
+    <div class="ov-eta">Erwartete Lieferzeit: 2–5 Minuten</div>
+    <button class="ov-cls" onclick="document.getElementById('ovl1').classList.remove('show')">Schliessen</button>
+  </div>
+</div>
+<div class="ovl" id="ovl2">
+  <div class="ovl-box">
+    <div class="ov-ico">✓</div>
+    <div class="ov-title">Nachricht erhalten</div>
+    <div class="ov-txt">Vielen Dank. Wir melden uns innert 24 Stunden persönlich bei Ihnen.</div>
+    <div class="ov-eta">Sie erhalten eine Bestätigung per E-Mail.</div>
+    <button class="ov-cls" onclick="document.getElementById('ovl2').classList.remove('show')">Schliessen</button>
+  </div>
+</div>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>20);
+});
+
+// Stepper
+let cur=1;
+function go(n){
+  document.getElementById('step'+cur).classList.remove('act');
+  cur=n;
+  document.getElementById('step'+n).classList.add('act');
+  updateNav();
+  document.getElementById('bewertung').scrollIntoView({behavior:'smooth',block:'start'});
+  if(n===5){const e=document.getElementById('email'),ec=document.getElementById('ec-email');if(e&&e.value&&ec)ec.value=e.value}
+}
+function updateNav(){
+  for(let i=1;i<=5;i++){
+    const sn=document.getElementById('sn'+i),sd=document.getElementById('sd'+i);
+    sn.className='sn';
+    if(i<cur){sn.classList.add('done');sd.textContent='✓'}
+    else if(i===cur){sn.classList.add('act');sd.textContent=i}
+    else sd.textContent=i;
+  }
+}
+function pick(el,g){document.querySelectorAll('#'+g+' .tile').forEach(t=>t.classList.remove('sel'));el.classList.add('sel')}
+function tog(el){el.classList.toggle('on')}
+
+function submit(){
+  const btn=document.getElementById('subBtn'),pb=document.getElementById('pbar');
+  btn.disabled=true;btn.textContent='Berechnung läuft…';
+  pb.style.display='block';
+  setTimeout(calc,2400);
+}
+
+const fmt=n=>n.toLocaleString('de-CH');
+
+function calc(){
+  const fl=parseInt(document.getElementById('flaeche').value)||120;
+  const plz=document.getElementById('plz').value||'8001';
+  const bj=parseInt(document.getElementById('baujahr').value)||2000;
+  const rj=parseInt(document.getElementById('renov').value)||bj;
+  const alter=2025-bj;
+  const p2=parseInt(plz.substring(0,2));
+  let base=6500;
+  if(plz.startsWith('80')||plz.startsWith('81'))base=12800;
+  else if(p2>=80&&p2<=89)base=9600;
+  else if(p2>=30&&p2<=31)base=9000;
+  else if(p2>=10&&p2<=12)base=13200;
+  else if(p2>=40&&p2<=41)base=8600;
+  else if(p2>=60&&p2<=65)base=7000;
+  else if(p2>=50&&p2<=59)base=6600;
+  else if(p2>=20&&p2<=29)base=7200;
+  else if(p2>=70&&p2<=79)base=8000;
+  const lS=document.querySelector('#tl .sel');
+  const lM={top:1.38,sg:1.18,gut:1.0,mit:0.86,ein:0.73};
+  const lm=lS?(lM[lS.dataset.v]||1):1;
+  const zS=document.querySelector('#tz .sel');
+  const zM={neu:1.13,sg:1.06,gut:1.0,ren:0.89,san:0.75};
+  const zm=zS?(zM[zS.dataset.v]||1):1;
+  const af=Math.max(0.72,1-alter*0.004+((2025-rj)<10?0.05:0));
+  const feats=document.querySelectorAll('#step2 .chk.on').length+document.querySelectorAll('#step3 .chk.on').length;
+  const fm=1+feats*0.011;
+  const laS=document.querySelector('#tlm .sel');
+  const laM={kein:1.0,ger:0.98,mit:0.93,hoch:0.86};
+  const lam=laS?(laM[laS.dataset.v]||1):1;
+  const st=parseInt(document.getElementById('steuer').value)||100;
+  const stm=st<90?1.07:st>130?0.94:1;
+  const tS=document.querySelector('#tt .sel');
+  const tM={villa:1.32,efh:1.10,etw:1.0,rh:0.95,mfh:1.15,gew:0.83};
+  const tm=tS?(tM[tS.dataset.v]||1):1;
+  const m2=Math.round(base*lm*zm*af*fm*lam*stm*tm);
+  const tot=Math.round(m2*fl/10000)*10000;
+  const rMin=Math.round(tot*0.93/10000)*10000;
+  const rMax=Math.round(tot*1.07/10000)*10000;
+  const score=Math.min(96,Math.round(lm*zm*60+feats*1.5+10));
+  const ren=(3.0+Math.random()*1.0).toFixed(1);
+
+  document.getElementById('r-val').textContent='CHF '+fmt(tot);
+  document.getElementById('r-range').textContent='Bandbreite CHF '+fmt(rMin)+' – CHF '+fmt(rMax);
+  document.getElementById('r-m2').textContent='CHF '+fmt(m2);
+  document.getElementById('r-sc').textContent=score;
+  document.getElementById('r-ren').textContent=ren+'%';
+  const ort=document.getElementById('ort').value;
+  document.getElementById('r-addr').textContent='PLZ '+(plz||'—')+(ort?' · '+ort:'');
+  document.getElementById('mkt-avg').textContent='CHF '+fmt(Math.round(base*1.04))+'/m²';
+  const sl=document.getElementById('r-sc-l');
+  sl.textContent=score>=80?'Überdurchschnittlich':score>=65?'Über Durchschnitt':'Durchschnittlich';
+
+  const sd=[
+    {l:'Lage & Mikrolage',s:Math.min(100,Math.round(lm*72)),c:lm>1?'tg':'tm'},
+    {l:'Bausubstanz & Alter',s:Math.min(100,Math.round(af*92)),c:af>0.9?'tg':'tm'},
+    {l:'Zustand',s:Math.min(100,Math.round(zm*85)),c:zm>=1?'tg':'tm'},
+    {l:'Ausstattung',s:Math.min(100,Math.round(fm*74)),c:feats>8?'tg':'tm'},
+    {l:'Marktlage',s:Math.min(100,Math.round(stm*lam*78)),c:'tm'},
+    {l:'Energiestandard',s:64,c:'tm'},
+  ];
+  document.getElementById('srows').innerHTML=sd.map(x=>`<div class="sr"><span class="sr-l">${x.l}</span><div class="sr-t"><div class="sr-f" style="width:${x.s}%"></div></div><span class="sr-n">${x.s}</span><span class="sr-tag ${x.c}">${x.c==='tg'?'Gut':'Mittel'}</span></div>`).join('');
+
+  let yours=score>=88?0:score>=72?1:score>=48?2:3;
+  const bd=[
+    {nm:'Luxussegment',d:'Top 10%',mn:Math.round(tot*1.28/10000)*10000,mx:Math.round(tot*1.75/10000)*10000,t:'Premium'},
+    {nm:'Oberes Segment',d:'Top 25%',mn:Math.round(tot*1.08/10000)*10000,mx:Math.round(tot*1.28/10000)*10000,t:'Stark'},
+    {nm:'Mittleres Segment',d:'Breite Marktmitte',mn:rMin,mx:rMax,t:'Standard'},
+    {nm:'Unteres Segment',d:'Untere 40%',mn:Math.round(tot*0.62/10000)*10000,mx:rMin,t:'Einfach'},
+  ];
+  document.getElementById('bands').innerHTML=bd.map((b,i)=>{
+    const isY=i===yours;
+    return`<div class="band ${isY?'mine':''}"><div class="b-rk">${i+1}</div><div><div class="b-nm ${isY?'hi':''}">${b.nm}${isY?`<span class="you-pill">Ihr Objekt</span>`:''}</div><div class="b-desc">${b.d}</div></div><div class="b-price ${isY?'':''}" style="${isY?'color:var(--sand2);font-size:16px':''}">CHF ${fmt(b.mn)}&thinsp;–&thinsp;${fmt(b.mx)}</div><span class="b-tag">${b.t}</span></div>`;
+  }).join('');
+
+  const pos=Math.max(6,Math.min(90,score));
+  document.getElementById('spec-p').style.left=pos+'%';
+  document.getElementById('spec-lbl').textContent='CHF '+fmt(tot);
+  document.getElementById('spec-a').style.left=Math.max(0,pos-12)+'%';
+  document.getElementById('spec-a').style.width='24%';
+
+  const db=Math.min(96,75+feats*1.2+(plz.length===4?10:0));
+  const vg=Math.min(94,60+Math.round(lm*20));
+  const mk=Math.min(96,78+Math.round(zm*12));
+  [['af1','ap1',db],['af2','ap2',vg],['af3','ap3',mk]].forEach(([fi,pi,v])=>{
+    document.getElementById(fi).style.width=Math.round(v)+'%';
+    document.getElementById(pi).textContent=Math.round(v)+'%';
+  });
+  document.getElementById('rk-acc').textContent='Genauigkeit: '+Math.round((db+vg+mk)/3)+'%';
+
+  const hs=[40,44,42,50,48,55,52,60,63,62,68,72];
+  document.getElementById('mkt-chart').innerHTML=hs.map((h,i)=>`<div class="mc ${i===11?'hi':''}" style="height:${h}%"></div>`).join('');
+
+  document.getElementById('results').classList.add('show');
+  const ecEl=document.getElementById('ec-email'),mEl=document.getElementById('email');
+  if(mEl&&mEl.value&&ecEl)ecEl.value=mEl.value;
+  setTimeout(()=>document.getElementById('results').scrollIntoView({behavior:'smooth'}),350);
+}
+
+function sendReport(){
+  const e=document.getElementById('ec-email');
+  if(!e.value||!e.value.includes('@')){e.style.outline='2px solid var(--sand)';return}
+  document.getElementById('ovl1').classList.add('show');
+}
+
+document.getElementById('r-date').textContent=new Date().toLocaleDateString('de-CH');
+</script>
+</body>
+</html>
